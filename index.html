@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lucy</title>
+<meta name="description" content="A small dog who lives in her own yard on your phone.">
+<meta name="theme-color" content="#f6ede0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lucy">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1 class="hide">Lucy's yard</h1>
+  <canvas id="view" aria-label="Lucy in her yard. Tap to pet, rub to stroke, hold to pick her up."></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <section id="card" aria-label="How she is doing" hidden>
+    <p class="who"><strong id="name">Lucy</strong><span id="mood" role="status"></span></p>
+    <ul id="needs"></ul>
+  </section>
+
+  <p id="tip" role="status" hidden></p>
+
+  <nav id="bar" aria-label="Care" hidden>
+    <button id="feed">Feed</button>
+    <button id="water">Water</button>
+    <button id="ball">Ball</button>
+    <button id="tricksBtn">Tricks</button>
+    <button id="setBtn">Settings</button>
+  </nav>
+
+  <div id="load" role="status"><p id="loadText">Waking her up</p><div id="track"><i id="fill"></i></div><button id="retry" hidden>Try again</button></div>
+</main>
+
+<dialog id="tricks" aria-labelledby="trT">
+  <h2 id="trT">Tricks</h2>
+  <div class="grid">
+    <button data-trick="Sit">Sit</button><button data-trick="Jump_Up">Jump</button><button data-trick="Bark">Bark</button>
+    <button data-trick="Play_Dead">Play dead</button><button data-trick="Sleep">Go to sleep</button>
+  </div>
+  <button class="main close">Close</button>
+</dialog>
+
+<dialog id="settings" aria-labelledby="stT">
+  <h2 id="stT">Settings</h2>
+  <label class="row" for="nameIn">Name</label>
+  <input id="nameIn" type="text" maxlength="16" autocomplete="off" autocapitalize="words" enterkeyhint="done">
+  <label class="row" for="zoom">How close you stand</label>
+  <input id="zoom" type="range" min="0.7" max="1.5" step="0.05">
+  <fieldset id="pace"><legend>Temperament</legend>
+    <label><input type="radio" name="pace" value="0.5">Calm</label><label><input type="radio" name="pace" value="1">Easygoing</label><label><input type="radio" name="pace" value="1.8">Playful</label>
+  </fieldset>
+  <label class="check"><input id="sound" type="checkbox">Barking out loud</label>
+  <fieldset id="voices"><legend>Whose bark? Tap one to hear it.</legend>
+    <label><input type="radio" name="voice" value="0">Small to medium dog</label><label><input type="radio" name="voice" value="1">Spaniel</label>
+    <label><input type="radio" name="voice" value="2">Deeper dog</label><label><input type="radio" name="voice" value="3">Medium dog</label>
+  </fieldset>
+  <p id="install" hidden></p>
+  <p class="soft">She gets hungry, thirsty and tired while the app is closed. Her needs are saved on this device only.</p>
+  <button class="main close">Done</button>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
